@@ -1,0 +1,97 @@
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+ion-content {
+  --background: var(--ion-background-color);
+}
+
+ion-toolbar {
+  --background: var(--ion-toolbar-background);
+  --border-color: var(--ion-border-color);
+}
+
+ion-list {
+  background: transparent !important;
+  --ion-item-background: transparent;
+}
+
+ion-item {
+  --background: transparent;
+  --border-color: var(--ion-item-border-color);
+  --color: var(--ion-text-color);
+}
+
+ion-tab-bar {
+  border-top: 1px solid var(--ion-tab-bar-border-color);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+ion-tab-button {
+  --color: var(--ff-text-dim);
+  --color-selected: var(--ff-accent);
+}
+
+ion-searchbar {
+  --background: var(--ff-surface-elevated);
+  --border-radius: 12px;
+  --box-shadow: none;
+  --color: var(--ion-text-color);
+  --placeholder-color: var(--ff-text-dim);
+  --icon-color: var(--ff-text-dim);
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+ion-badge {
+  --background: var(--ff-accent);
+  --color: white;
+  font-size: 10px;
+}
+
+ion-chip {
+  --background: var(--ff-surface-elevated);
+  --color: var(--ion-text-color);
+}
+
+ion-back-button {
+  --color: var(--ff-accent);
+}
+
+ion-segment {
+  --background: var(--ff-surface-elevated);
+  border-radius: 10px;
+}
+
+ion-segment-button {
+  --color: var(--ff-text-dim);
+  --color-checked: var(--ion-text-color);
+  --indicator-color: var(--ff-surface);
+  min-height: 36px;
+  font-size: 13px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 80px;
+  color: var(--ff-text-dim);
+  gap: 12px;
+  text-align: center;
+
+  ion-icon {
+    font-size: 64px;
+    opacity: 0.3;
+  }
+
+  p { margin: 0; font-size: 15px; }
+}

@@ -1,0 +1,236 @@
+.title-text {
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.title-count {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ff-text-dim);
+  margin-left: 6px;
+}
+
+.category-filter-row {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 6px;
+  padding: 4px 12px 8px;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+.filter-chip {
+  flex-shrink: 0;
+  font-size: 13px;
+  height: 30px;
+  transition: all 0.2s;
+}
+
+/* Recently viewed */
+.recent-section {
+  padding: 16px 0 4px;
+}
+
+.section-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ff-text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 0 16px 8px;
+}
+
+.recent-scroll {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 0 16px 12px;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+.recent-card {
+  flex-shrink: 0;
+  width: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+
+  .recent-preview {
+    width: 72px;
+    height: 72px;
+    background: var(--ff-surface-elevated);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    border: 1px solid var(--ion-border-color);
+  }
+
+  .recent-name {
+    font-size: 10px;
+    color: var(--ff-text-dim);
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 76px;
+  }
+}
+
+/* Grid view */
+.font-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 12px;
+}
+
+.font-card {
+  background: var(--ff-surface);
+  border-radius: 16px;
+  border: 1px solid var(--ion-border-color);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+
+  &:active { transform: scale(0.97); }
+
+  .card-cat-bar {
+    display: flex;
+    height: 4px;
+  }
+
+  .cat-sliver {
+    flex: 1;
+    height: 4px;
+  }
+
+  .card-preview {
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 52px;
+    color: var(--ion-text-color);
+    background: var(--ff-surface);
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px 8px 12px;
+    background: var(--ff-surface-elevated);
+    border-top: 1px solid var(--ion-border-color);
+  }
+
+  .card-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ion-text-color);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+  }
+
+  .card-heart {
+    --padding-start: 4px;
+    --padding-end: 4px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+}
+
+/* List view */
+.font-list-item {
+  --padding-start: 12px;
+  --padding-end: 8px;
+  --inner-padding-end: 0;
+  margin: 2px 8px;
+  border-radius: 12px;
+  --background: var(--ff-surface);
+  --background-activated: var(--ff-surface-elevated);
+  border: 1px solid var(--ion-border-color);
+}
+
+.list-preview {
+  width: 52px;
+  height: 52px;
+  background: var(--ff-surface-elevated);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: var(--ion-text-color);
+  flex-shrink: 0;
+  margin-right: 12px;
+}
+
+ion-label {
+  h2 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ion-text-color);
+    margin-bottom: 3px;
+  }
+  p {
+    font-size: 11px;
+    color: var(--ff-text-dim);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+}
+
+.type-badge {
+  background: var(--ff-surface-elevated);
+  color: var(--ff-accent);
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+  border: 1px solid var(--ff-accent);
+  opacity: 0.8;
+}
+
+.list-end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.cat-dots {
+  display: flex;
+  gap: 3px;
+  padding-right: 6px;
+}
+
+.cat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: block;
+}
+
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  gap: 16px;
+  backdrop-filter: blur(4px);
+}

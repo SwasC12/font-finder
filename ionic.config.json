@@ -1,0 +1,7 @@
+{
+  "name": "find-fonts",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

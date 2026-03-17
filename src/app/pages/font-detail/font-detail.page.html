@@ -1,0 +1,125 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/fonts"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ font?.displayName }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="shareFont()" [disabled]="sharing">
+        <ion-icon slot="icon-only" name="share-outline"></ion-icon>
+      </ion-button>
+      <ion-button (click)="toggleFavorite()">
+        <ion-icon
+          slot="icon-only"
+          [name]="font?.favorite ? 'heart' : 'heart-outline'"
+          [color]="font?.favorite ? 'danger' : 'medium'">
+        </ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <!-- Preview box -->
+  <div class="preview-box" [class.preview-light]="!previewDark">
+    <div class="preview-theme-toggle" (click)="togglePreviewTheme()">
+      <ion-icon [name]="previewDark ? 'sunny-outline' : 'moon-outline'" size="small"></ion-icon>
+    </div>
+
+    <div *ngIf="fontLoaded; else loadingTpl" class="preview-text-wrap">
+      <p
+        class="preview-text"
+        [style.fontFamily]="font.cssName"
+        [style.fontSize.px]="fontSize">
+        {{ sampleText }}
+      </p>
+    </div>
+
+    <ng-template #loadingTpl>
+      <div class="preview-loading">
+        <ion-spinner name="crescent" color="primary"></ion-spinner>
+      </div>
+    </ng-template>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls-card">
+    <ion-item lines="none">
+      <ion-input
+        [(ngModel)]="sampleText"
+        placeholder="Type to preview..."
+        clearInput>
+      </ion-input>
+    </ion-item>
+    <ion-item lines="none">
+      <ion-label class="size-label">{{ fontSize }}px</ion-label>
+      <ion-range
+        [(ngModel)]="fontSize"
+        min="12" max="120" step="2" color="primary"
+        style="flex: 1">
+      </ion-range>
+    </ion-item>
+  </div>
+
+  <!-- Character specimen -->
+  <div class="specimen-card" *ngIf="fontLoaded">
+    <div class="card-section-title">Character specimen</div>
+    <div class="specimen-row" [style.fontFamily]="font.cssName">
+      <span class="specimen-group">{{ specimen.upper }}</span>
+    </div>
+    <div class="specimen-row" [style.fontFamily]="font.cssName">
+      <span class="specimen-group">{{ specimen.lower }}</span>
+    </div>
+    <div class="specimen-row" [style.fontFamily]="font.cssName">
+      <span class="specimen-group">{{ specimen.digits }}</span>
+    </div>
+    <div class="specimen-row" [style.fontFamily]="font.cssName">
+      <span class="specimen-group symbols">{{ specimen.symbols }}</span>
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <div class="categories-card">
+    <div class="card-section-title">Categories</div>
+    <div class="categories-chips" *ngIf="categories.length; else noCatsTpl">
+      <ion-chip
+        *ngFor="let cat of categories; trackBy: trackByCatId"
+        [style.background]="hasCategory(cat.id) ? cat.color : 'var(--ff-surface-elevated)'"
+        [outline]="!hasCategory(cat.id)"
+        (click)="toggleCategory(cat.id)">
+        <ion-icon *ngIf="hasCategory(cat.id)" name="checkmark-outline" style="margin-right:4px"></ion-icon>
+        <ion-label [style.color]="hasCategory(cat.id) ? 'white' : ''">{{ cat.name }}</ion-label>
+      </ion-chip>
+    </div>
+    <ng-template #noCatsTpl>
+      <p class="dim-note">Create categories in the Categories tab.</p>
+    </ng-template>
+  </div>
+
+  <!-- Font info -->
+  <div class="info-card">
+    <div class="card-section-title">Info</div>
+    <div class="info-row">
+      <span class="info-label">File</span>
+      <span class="info-value">{{ font?.fileName }}</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Type</span>
+      <span class="info-value type-pill">{{ font?.fileName?.split('.')?.pop()?.toUpperCase() }}</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Source</span>
+      <span class="info-value">{{ font?.type === 'asset' ? 'Built-in' : 'Imported' }}</span>
+    </div>
+  </div>
+
+  <!-- Delete (imported only) -->
+  <div class="delete-section" *ngIf="font?.type === 'imported'">
+    <ion-button expand="block" color="danger" fill="outline" (click)="deleteFont()">
+      <ion-icon name="trash-outline" slot="start"></ion-icon>
+      Delete font
+    </ion-button>
+  </div>
+
+</ion-content>

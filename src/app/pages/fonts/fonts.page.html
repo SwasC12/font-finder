@@ -1,0 +1,142 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      <span class="title-text">Find Fonts</span>
+      <span class="title-count">{{ filteredFonts.length }}</span>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="showSortOptions()" title="Sort">
+        <ion-icon slot="icon-only" name="funnel-outline"></ion-icon>
+      </ion-button>
+      <ion-button (click)="toggleView()" title="Toggle view">
+        <ion-icon slot="icon-only" [name]="isGridView ? 'list-outline' : 'grid-outline'"></ion-icon>
+      </ion-button>
+      <ion-button (click)="importFonts()" [disabled]="importing" title="Import">
+        <ion-icon slot="icon-only" name="cloud-upload-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar
+      [(ngModel)]="searchTerm"
+      placeholder="Search fonts..."
+      debounce="200">
+    </ion-searchbar>
+  </ion-toolbar>
+  <ion-toolbar *ngIf="categories.length">
+    <div class="category-filter-row">
+      <ion-chip
+        [outline]="selectedCategory !== ''"
+        (click)="selectedCategory = ''"
+        class="filter-chip"
+        [color]="selectedCategory === '' ? 'primary' : ''">
+        All
+      </ion-chip>
+      <ion-chip
+        *ngFor="let cat of categories; trackBy: trackByCatId"
+        [outline]="selectedCategory !== cat.id"
+        (click)="selectedCategory = cat.id"
+        class="filter-chip"
+        [style.--background]="selectedCategory === cat.id ? cat.color : ''"
+        [style.--color]="selectedCategory === cat.id ? 'white' : ''">
+        {{ cat.name }}
+      </ion-chip>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="loading-overlay" *ngIf="importing">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Importing fonts...</p>
+  </div>
+
+  <!-- Recently viewed row -->
+  <div class="recent-section" *ngIf="recentFonts.length && !searchTerm">
+    <div class="section-label">Recently viewed</div>
+    <div class="recent-scroll">
+      <div
+        class="recent-card"
+        *ngFor="let font of recentFonts; trackBy: trackByFontId"
+        (click)="openFont(font)">
+        <span class="recent-preview" [style.fontFamily]="font.cssName">Aa</span>
+        <span class="recent-name">{{ font.displayName }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRID VIEW -->
+  <div class="font-grid" *ngIf="isGridView">
+    <div
+      class="font-card"
+      *ngFor="let font of filteredFonts; trackBy: trackByFontId"
+      (click)="openFont(font)">
+      <div class="card-cat-bar">
+        <span
+          *ngFor="let catId of font.categories; trackBy: trackByStringId"
+          class="cat-sliver"
+          [style.background]="catColorMap.get(catId)">
+        </span>
+      </div>
+      <div class="card-preview">
+        <span [style.fontFamily]="font.cssName">Aa</span>
+      </div>
+      <div class="card-footer">
+        <span class="card-name">{{ font.displayName }}</span>
+        <ion-button fill="clear" size="small" (click)="toggleFavorite($event, font)" class="card-heart">
+          <ion-icon
+            slot="icon-only"
+            [name]="font.favorite ? 'heart' : 'heart-outline'"
+            [color]="font.favorite ? 'danger' : 'medium'">
+          </ion-icon>
+        </ion-button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIST VIEW -->
+  <ion-list *ngIf="!isGridView" lines="none">
+    <ion-item-sliding
+      *ngFor="let font of filteredFonts; trackBy: trackByFontId">
+      <ion-item-options side="start">
+        <ion-item-option
+          [color]="font.favorite ? 'medium' : 'danger'"
+          (click)="toggleFavorite($event, font)">
+          <ion-icon slot="icon-only" [name]="font.favorite ? 'heart-dislike' : 'heart'"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+
+      <ion-item button detail="false" (click)="openFont(font)" class="font-list-item">
+        <div class="list-preview" slot="start" [style.fontFamily]="font.cssName">Aa</div>
+        <ion-label>
+          <h2>{{ font.displayName }}</h2>
+          <p>
+            <span class="type-badge">{{ font.fileName.split('.').pop()?.toUpperCase() }}</span>
+            {{ font.fileName }}
+          </p>
+        </ion-label>
+        <div class="list-end" slot="end">
+          <div class="cat-dots">
+            <span
+              *ngFor="let catId of font.categories; trackBy: trackByStringId"
+              class="cat-dot"
+              [style.background]="catColorMap.get(catId)">
+            </span>
+          </div>
+          <ion-button fill="clear" size="small" (click)="toggleFavorite($event, font)">
+            <ion-icon
+              slot="icon-only"
+              [name]="font.favorite ? 'heart' : 'heart-outline'"
+              [color]="font.favorite ? 'danger' : 'medium'">
+            </ion-icon>
+          </ion-button>
+        </div>
+      </ion-item>
+    </ion-item-sliding>
+  </ion-list>
+
+  <div class="empty-state" *ngIf="filteredFonts.length === 0">
+    <ion-icon name="search-outline"></ion-icon>
+    <p>No fonts found</p>
+  </div>
+</ion-content>

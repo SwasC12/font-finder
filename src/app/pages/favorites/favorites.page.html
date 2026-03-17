@@ -1,0 +1,33 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Favourites</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-list lines="none" *ngIf="favorites.length; else emptyTpl">
+    <ion-item
+      *ngFor="let font of favorites; trackBy: trackByFontId"
+      button
+      detail="false"
+      class="fav-list-item"
+      (click)="openFont(font)">
+      <div class="list-preview" slot="start" [style.fontFamily]="font.cssName">Aa</div>
+      <ion-label>
+        <h2>{{ font.displayName }}</h2>
+        <p>{{ font.fileName }}</p>
+      </ion-label>
+      <ion-button fill="clear" slot="end" (click)="toggleFavorite($event, font)">
+        <ion-icon slot="icon-only" name="heart" color="danger"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+  <ng-template #emptyTpl>
+    <div class="empty-state">
+      <ion-icon name="heart-outline"></ion-icon>
+      <p>No favourites yet</p>
+      <p style="font-size:13px; opacity:0.6">Tap the heart on any font to save it here</p>
+    </div>
+  </ng-template>
+</ion-content>

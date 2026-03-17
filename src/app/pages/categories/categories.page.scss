@@ -1,0 +1,21 @@
+ion-item-divider {
+  --background: transparent;
+  --color: var(--ion-text-color);
+  border-top: none;
+  padding-top: 8px;
+}
+
+.count {
+  font-weight: 400;
+  opacity: 0.6;
+  font-size: 13px;
+}
+
+.cat-list-item {
+  --padding-start: 16px;
+  --inner-padding-end: 0;
+  margin: 1px 8px;
+  border-radius: 10px;
+  --background: var(--ff-surface);
+  border: 1px solid var(--ion-border-color);
+}
